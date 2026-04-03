@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLAUDE.md Registry — Community Claude Code Configs</title>
+  <meta name="description" content="The community library for Claude Code agent configs. Browse, copy, and submit CLAUDE.md templates for any stack." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #0a1628;
+      --navy-light:  #0f1e35;
+      --navy-card:   #121e30;
+      --navy-border: #1e3050;
+      --cyan:        #4fc3f7;
+      --cyan-glow:   #00d4ff;
+      --cyan-dim:    rgba(79,195,247,0.12);
+      --yellow:      #ffeb3b;
+      --yellow-dim:  rgba(255,235,59,0.1);
+      --white:       #e8edf4;
+      --gray:        #6b7a94;
+      --gray-light:  #8892a4;
+
+      --font-display: 'Orbitron', sans-serif;
+      --font-body:    'Outfit', sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── Grid background ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(79,195,247,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,195,247,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+      animation: grid-drift linear;
+      animation-timeline: scroll();
+    }
+    @keyframes grid-drift {
+      from { background-position: 0 0; }
+      to   { background-position: 0 96px; }
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      container-type: scroll-state;
+      background: transparent;
+      transition: background 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+
+    @container scroll-state(stuck: top) {
+      .nav {
+        background: rgba(10,22,40,0.85);
+        backdrop-filter: blur(16px);
+        border-bottom-color: var(--navy-border);
+        box-shadow: 0 0 24px rgba(79,195,247,0.08);
+      }
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo .bracket { color: var(--cyan); }
+    .nav-logo .dot { color: var(--yellow); font-size: 20px; line-height: 1; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gray-light);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+      letter-spacing: 0.03em;
+    }
+    .nav-links a:hover { color: var(--cyan); background: var(--cyan-dim); }
+
+    .nav-cta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--navy);
+      background: var(--cyan);
+      text-decoration: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.03em;
+    }
+    .nav-cta:hover {
+      background: var(--cyan-glow);
+      box-shadow: 0 0 16px rgba(79,195,247,0.4);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 96px 24px 80px;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border: 1px solid rgba(79,195,247,0.2);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 6px var(--cyan);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .hero h1 .accent-cyan {
+      color: var(--cyan);
+      text-shadow:
+        0 0 20px rgba(79,195,247,0.6),
+        0 0 60px rgba(79,195,247,0.2);
+    }
+    .hero h1 .accent-yellow {
+      color: var(--yellow);
+      text-shadow:
+        0 0 20px rgba(255,235,59,0.5),
+        0 0 60px rgba(255,235,59,0.15);
+    }
+
+    .hero-sub {
+      font-size: 20px;
+      color: var(--gray-light);
+      max-width: 580px;
+      margin: 0 auto 40px;
+      font-weight: 400;
+      line-height: 1.55;
+    }
+    .hero-sub strong { color: var(--white); font-weight: 600; }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+
+    .btn-primary {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-glow));
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+      box-shadow:
+        0 0 10px rgba(79,195,247,0.3),
+        0 0 30px rgba(79,195,247,0.1);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 16px rgba(79,195,247,0.5),
+        0 0 48px rgba(79,195,247,0.2),
+        0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .btn-secondary {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--yellow);
+      background: transparent;
+      border: 1px solid rgba(255,235,59,0.35);
+      padding: 14px 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover {
+      background: var(--yellow-dim);
+      border-color: rgba(255,235,59,0.6);
+      transform: translateY(-2px);
+      box-shadow: 0 0 16px rgba(255,235,59,0.2);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--cyan);
+      text-shadow: 0 0 20px rgba(79,195,247,0.4);
+      display: block;
+    }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--navy-border), rgba(79,195,247,0.2), var(--navy-border), transparent);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── SECTION HEADER ─── */
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .section-title span { color: var(--cyan); }
+    .section-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+    }
+    #visible-count { color: var(--cyan); font-weight: 600; }
+
+    /* ─── SEARCH + FILTER ─── */
+    .search-filter {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 400px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray);
+      pointer-events: none;
+      font-size: 14px;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 8px;
+      padding: 11px 14px 11px 40px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-input::placeholder { color: var(--gray); }
+    .search-input:focus {
+      border-color: rgba(79,195,247,0.4);
+      box-shadow: 0 0 0 3px rgba(79,195,247,0.08);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 100px;
+      border: 1px solid var(--navy-border);
+      background: var(--navy-card);
+      color: var(--gray-light);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .pill:hover { border-color: rgba(79,195,247,0.3); color: var(--cyan); }
+    .pill.active {
+      background: var(--cyan-dim);
+      border-color: rgba(79,195,247,0.45);
+      color: var(--cyan);
+      box-shadow: 0 0 10px rgba(79,195,247,0.12);
+    }
+
+    /* ─── CARD GRID ─── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    /* sibling-index stagger */
+    .card-grid > * {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 350ms ease, transform 350ms ease;
+      transition-delay: calc((sibling-index() - 1) * 45ms);
+    }
+    @starting-style {
+      .card-grid > * { opacity: 0; transform: translateY(16px); }
+    }
+
+    .config-card {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .config-card:hover {
+      border-color: rgba(79,195,247,0.25);
+      box-shadow:
+        0 0 0 1px rgba(79,195,247,0.08),
+        0 4px 24px rgba(0,0,0,0.35),
+        0 0 40px rgba(79,195,247,0.05);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--navy-border);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(79,195,247,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .card-title-wrap { flex: 1; min-width: 0; }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 100px;
+      text-transform: lowercase;
+    }
+    .tag-framework  { background: rgba(79,195,247,0.12); color: #7dd3fc; border: 1px solid rgba(79,195,247,0.2); }
+    .tag-language   { background: rgba(167,139,250,0.12); color: #c4b5fd; border: 1px solid rgba(167,139,250,0.2); }
+    .tag-workflow   { background: rgba(74,222,128,0.1); color: #86efac; border: 1px solid rgba(74,222,128,0.2); }
+    .tag-testing    { background: rgba(251,191,36,0.1); color: #fde68a; border: 1px solid rgba(251,191,36,0.2); }
+    .tag-security   { background: rgba(248,113,113,0.1); color: #fca5a5; border: 1px solid rgba(248,113,113,0.2); }
+    .tag-agent      { background: rgba(0,212,255,0.1); color: #67e8f9; border: 1px solid rgba(0,212,255,0.2); }
+    .tag-monorepo   { background: rgba(251,146,60,0.1); color: #fed7aa; border: 1px solid rgba(251,146,60,0.2); }
+    .tag-docs       { background: rgba(163,230,53,0.1); color: #d9f99d; border: 1px solid rgba(163,230,53,0.2); }
+    .tag-api        { background: rgba(129,140,248,0.12); color: #a5b4fc; border: 1px solid rgba(129,140,248,0.2); }
+
+    .card-body {
+      padding: 16px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--gray-light);
+      line-height: 1.55;
+    }
+
+    .code-preview {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      overflow: hidden;
+      flex: 1;
+    }
+    .code-preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      background: rgba(255,255,255,0.02);
+    }
+    .code-filename {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+    }
+    .code-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .code-dots span {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+    .code-dots span:nth-child(1) { background: #ff5f57; }
+    .code-dots span:nth-child(2) { background: #ffbd2e; }
+    .code-dots span:nth-child(3) { background: #28c840; }
+
+    .code-content {
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.7;
+      color: #8b9cb8;
+      overflow: hidden;
+      max-height: 165px;
+    }
+    .code-content .c-comment { color: #4a5e7a; }
+    .code-content .c-heading { color: var(--cyan); font-weight: 600; }
+    .code-content .c-key     { color: #e2a96e; }
+    .code-content .c-val     { color: #98c9a3; }
+    .code-content .c-bad     { color: #f87171; }
+    .code-content .c-good    { color: #86efac; }
+    .code-content .c-yellow  { color: var(--yellow); }
+
+    .card-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--navy-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--gray);
+      letter-spacing: 0.04em;
+    }
+
+    .copy-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border: 1px solid rgba(79,195,247,0.2);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .copy-btn:hover {
+      background: rgba(79,195,247,0.2);
+      border-color: rgba(79,195,247,0.4);
+      box-shadow: 0 0 12px rgba(79,195,247,0.15);
+    }
+    .copy-btn.copied {
+      color: #86efac;
+      background: rgba(74,222,128,0.1);
+      border-color: rgba(74,222,128,0.3);
+    }
+    .copy-btn svg { flex-shrink: 0; }
+
+    /* ─── EMPTY STATE ─── */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 80px 24px;
+      display: none;
+    }
+    .empty-state.visible { display: block; }
+    .empty-state-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.4; }
+    .empty-state h3 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--gray-light);
+      margin-bottom: 8px;
+    }
+    .empty-state p { font-size: 14px; color: var(--gray); }
+
+    /* ─── SUBMIT SECTION ─── */
+    .submit-section {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, var(--navy-light) 0%, #0c1828 100%);
+      border-top: 1px solid var(--navy-border);
+      border-bottom: 1px solid var(--navy-border);
+      margin-top: 40px;
+    }
+
+    .submit-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .submit-left h2 {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      margin-bottom: 14px;
+    }
+    .submit-left h2 span { color: var(--yellow); text-shadow: 0 0 20px rgba(255,235,59,0.3); }
+
+    .submit-left p {
+      color: var(--gray-light);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .submit-checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .submit-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--gray-light);
+    }
+    .submit-checklist li::before {
+      content: '→';
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .submit-card {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .submit-card-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .submit-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .submit-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(79,195,247,0.2);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+    .step-text {
+      font-size: 13.5px;
+      color: var(--gray-light);
+      line-height: 1.5;
+      padding-top: 4px;
+    }
+    .step-text strong { color: var(--white); font-weight: 600; }
+
+    .submit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, rgba(255,235,59,0.15), rgba(255,235,59,0.08));
+      border: 1px solid rgba(255,235,59,0.35);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--yellow);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.04em;
+    }
+    .submit-btn:hover {
+      background: rgba(255,235,59,0.15);
+      border-color: rgba(255,235,59,0.55);
+      box-shadow: 0 0 20px rgba(255,235,59,0.15);
+      transform: translateY(-1px);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-left {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gray);
+    }
+    .footer-left strong { color: var(--gray-light); }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gray);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--cyan); }
+
+    /* ─── CALLOUT ─── */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(79,195,247,0.05);
+      border: 1px solid rgba(79,195,247,0.15);
+      border-left: 3px solid var(--cyan);
+      border-radius: 6px;
+      margin-bottom: 40px;
+      font-size: 13.5px;
+      color: var(--gray-light);
+    }
+    .callout-icon { flex-shrink: 0; color: var(--cyan); }
+    .callout a { color: var(--cyan); text-decoration: none; }
+    .callout a:hover { text-decoration: underline; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero { padding: 64px 20px 56px; }
+      .hero-stats { gap: 28px; }
+      .card-grid { grid-template-columns: 1fr; }
+      .submit-inner { grid-template-columns: 1fr; gap: 40px; }
+      .search-filter { gap: 10px; }
+      .search-wrap { max-width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 32px; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* Hidden cards */
+    .config-card.hidden { display: none; }
+  </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="bracket">[</span>CLAUDE.md<span class="bracket">]</span>
+      <span class="dot">·</span>
+      <span>REGISTRY</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#configs">Browse</a></li>
+      <li><a href="#submit">Submit</a></li>
+      <li><a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener">Docs ↗</a></li>
+    </ul>
+    <a href="#submit" class="nav-cta">Submit Config</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Community Library · Open Source</div>
+  <h1>
+    The community library<br/>
+    for <span class="accent-cyan">Claude Code</span> configs.
+  </h1>
+  <p class="hero-sub">
+    Stop writing <code style="font-family:var(--font-mono);font-size:14px;color:var(--cyan)">CLAUDE.md</code> from scratch.
+    Browse production-tested configs from real projects — <strong>copy, paste, ship.</strong>
+  </p>
+  <div class="hero-actions">
+    <a href="#configs" class="btn-primary">Browse Configs</a>
+    <a href="#submit" class="btn-secondary">Submit Yours</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num" id="stat-configs">15</span>
+      <span class="stat-label">Configs</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">9</span>
+      <span class="stat-label">Categories</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">Open</span>
+      <span class="stat-label">Source</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MAIN -->
+<main class="main" id="configs">
+
+  <div class="callout">
+    <span class="callout-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    </span>
+    <span>
+      <strong style="color:var(--white)">New to CLAUDE.md?</strong>
+      These files live in your project root and tell Claude Code how to work in your repo — coding standards, forbidden commands, test patterns, and more.
+      <a href="https://docs.anthropic.com/en/docs/claude-code/memory" target="_blank" rel="noopener">Read the docs ↗</a>
+    </span>
+  </div>
+
+  <div class="section-header">
+    <h2 class="section-title">Config <span>Library</span></h2>
+    <span class="section-count"><span id="visible-count">15</span> configs</span>
+  </div>
+
+  <!-- SEARCH + FILTERS -->
+  <div class="search-filter">
+    <div class="search-wrap">
+      <span class="search-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </span>
+      <input
+        type="text"
+        class="search-input"
+        id="search-input"
+        placeholder="Search configs..."
+        autocomplete="off"
+      />
+    </div>
+    <div class="filter-pills" id="filter-pills">
+      <button class="pill active" data-filter="all">All</button>
+      <button class="pill" data-filter="framework">Framework</button>
+      <button class="pill" data-filter="language">Language</button>
+      <button class="pill" data-filter="workflow">Workflow</button>
+      <button class="pill" data-filter="testing">Testing</button>
+      <button class="pill" data-filter="security">Security</button>
+      <button class="pill" data-filter="agent">Agent</button>
+      <button class="pill" data-filter="monorepo">Monorepo</button>
+      <button class="pill" data-filter="docs">Docs</button>
+      <button class="pill" data-filter="api">API</button>
+    </div>
+  </div>
+
+  <!-- CARD GRID -->
+  <div class="card-grid" id="card-grid">
+
+    <!-- ═══ CARD 1: React / Next.js ═══ -->
+    <div class="config-card" data-categories="framework" data-search="react next nextjs typescript tailwind frontend">
+      <div class="card-header">
+        <div class="card-icon">⚛️</div>
+        <div class="card-title-wrap">
+          <div class="card-title">React / Next.js App Router</div>
+          <div class="card-tags">
+            <span class="tag tag-framework">framework</span>
+            <span class="tag tag-language">typescript</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Tailored for Next.js App Router projects. Enforces server vs. client component boundaries, import hygiene, Tailwind-only styling, and safe test commands.</p>
+        <div class="code-preview">
+          <div class="code-preview-bar">
+            <span class="code-filename">CLAUDE.md</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="code-content"><span class="c-heading"># Project</span>
+Next.js 15 App Router. TypeScript strict. Tailwind.
+
+<span class="c-heading">## Rules</span>
+<span class="c-key">- Server components default.</span> Add <span class="c-val">"use client"</span> only when
+  you need hooks or browser APIs. Never guess — check first.
+<span class="c-key">- Imports:</span> @/ alias for src/. No relative ../../ chains.
+<span class="c-key">- Styling:</span> Tailwind only. No inline style={{}}. No CSS modules.
+<span class="c-key">- State:</span> Zustand for global, useState for local. No Redux.
+
+<span class="c-heading">## Tests</span>
+<span class="c-bad">Never:</span> <span class="c-bad">npm test</span> (runs everything, takes minutes)
+<span class="c-good">Use:</span> npx vitest run src/path/to/file.test.ts</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">~40 lines · Next.js 15</span>
+        <button class="copy-btn" onclick="copyConfig(this, 'react-nextjs')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 2: Python / Django ═══ -->
+    <div class="config-card" data-categories="framework language" data-search="python django rest api backend">
+      <div class="card-header">
+        <div class="card-icon">🐍</div>
+        <div class="card-title-wrap">
+          <div class="card-title">Python / Django REST</div>
+          <div class="card-tags">
+            <span class="tag tag-framework">framework</span>
+            <span class="tag tag-language">python</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Django + DRF conventions: model patterns, serializer rules, migration safety, and how Claude should handle the ORM without creating performance foot-guns.</p>
+        <div class="code-preview">
+          <div class="code-preview-bar">
+            <span class="code-filename">CLAUDE.md</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="code-content"><span class="c-heading"># Stack</span>
+Django 5.x · DRF 3.15 · PostgreSQL · Python 3.12
+
+<span class="c-heading">## ORM Rules</span>
+<span class="c-key">- select_related / prefetch_related required</span> on any queryset
+  that touches related models. No N+1 queries.
+<span class="c-key">- Never use .all() in views.</span> Always filter explicitly.
+<span class="c-key">- Migrations:</span> never edit existing migrations. New file only.
+  Run: <span class="c-val">python manage.py makemigrations --check</span> before commit.
+
+<span class="c-heading">## Env</span>
+Secrets via <span class="c-val">os.environ.get("KEY")</span> — never hardcode.
+<span class="c-bad">❌ SECRET_KEY = "abc123"</span>
+<span class="c-good">✅ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")</span></div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">~45 lines · Django 5.x</span>
+        <button class="copy-btn" onclick="copyConfig(this, 'python-django')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 3: Rust ═══ -->
+    <div class="config-card" data-categories="language" data-search="rust cargo clippy unsafe systems">
+      <div class="card-header">
+        <div class="card-icon">🦀</div>
+        <div class="card-title-wrap">
+          <div class="card-title">Rust Systems Project</div>
+          <div class="card-tags">
+            <span class="tag tag-language">rust</span>
+            <span class="tag tag-workflow">workflow</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Clippy-clean, unsafe-annotated Rust. Covers error handling patterns, lifetime rules, and the correct cargo test invocation that won't eat your terminal.</p>
+        <div class="code-preview">
+          <div class="code-preview-bar">
+            <span class="code-filename">CLAUDE.md</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="code-content"><span class="c-heading"># Rust Project Rules</span>
+
+<span class="c-heading">## Safety</span>
+<span class="c-key">- unsafe blocks:</span> require a <span class="c-val">// SAFETY:</span> comment explaining why
+  this is sound. No exceptions.
+<span class="c-key">- unwrap():</span> only in tests or main(). Use <span class="c-val">?</span> or
+  <span class="c-val">.expect("reason")</span> in library code.
+<span class="c-key">- Error types:</span> use thiserror for library crates, anyhow
+  for binary crates.
+
+<span class="c-heading">## Commands</span>
+<span class="c-bad">Never:</span> cargo test (runs everything, captures nothing)
+<span class="c-good">Use:</span> cargo test module::test_name -- --nocapture
+Check: cargo clippy -- -D warnings</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">~35 lines · Rust 2021</span>
+        <button class="copy-btn" onclick="copyConfig(this, 'rust')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 4: TypeScript Strict ═══ -->
+    <div class="config-card" data-categories="language" data-search="typescript strict tsconfig types eslint">
+      <div class="card-header">
+        <div class="card-icon">📘</div>
+        <div class="card-title-wrap">
+          <div class="card-title">TypeScript Strict Mode</div>
+          <div class="card-tags">
+            <span class="tag tag-language">typescript</span>
+            <span class="tag tag-workflow">workflow</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Strict TypeScript conventions that prevent the most common AI-introduced type drift — no `any`, no type assertions without justification, named exports only.</p>
+        <div class="code-preview">
+          <div class="code-preview-bar">
+            <span class="code-filename">CLAUDE.md</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="code-content"><span class="c-heading"># TypeScript Rules</span>
+tsconfig: <span class="c-val">strict: true</span>, <span class="c-val">noUncheckedIndexedAccess: true</span>
+
+<span class="c-heading">## Forbidden Patterns</span>
+<span class="c-bad">❌ any</span> — use unknown + type guard if shape is unknown
+<span class="c-bad">❌ as Type</span> — use type guard or zod parse instead
+<span class="c-bad">❌ @ts-ignore</span> — fix the type, don't suppress it
+<span class="c-bad">❌ default exports</span> — always named exports
+<span class="c-bad">❌ enum</span> — use const objects + as const instead
+
+<span class="c-heading">## After Changes</span>
+Always run: <span class="c-val">tsc --noEmit</span>
+Do not report done until typecheck passes.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">~30 lines · TS 5.x</span>
+        <button class="copy-btn" onclick="copyConfig(this, 'typescript-strict')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 5: Testing-first ═══ -->
+    <div class="config-card" data-categories="testing workflow" data-search="testing vitest jest tdd test driven snapshots">
+      <div class="card-header">
+        <div class="card-icon">🧪</div>
+        <div class="card-title-wrap">
+          <div class="card-title">Testing-First Workflow</div>
+          <div class="card-tags">
+            <span class="tag tag-testing">testing</span>
+            <span class="tag tag-workflow">workflow</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Prevents the two most common Claude testing failures: running the full suite for a single file, and looping on failing tests instead of stopping to ask.</p>
+        <div class="code-preview">
+          <div class="code-preview-bar">
+            <span class="code-filename">CLAUDE.md</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="code-content"><span class="c-heading">## Testing Rules</span>
+
+<span class="c-key">Single-file tests only.</span> Never run the full suite.
+<span class="c-good">✅</span> <span class="c-val">npx vitest run --testPathPattern=src/foo.test.ts</span>
+<span class="c-bad">❌</span> <span class="c-bad">npm test</span> / <span class="c-bad">npx vitest run</span> (entire suite)
+
+<span class="c-key">Escalation rule:</span> after 2 consecutive failing fix
+attempts on the same test, STOP. Report what you tried
+and what the error is. Do not loop.
+
+<span class="c-key">Snapshots:</span> never update snapshots without explicit
+user approval. Show the diff and ask first.
+
+<span class="c-key">DB tests:</span> use TEST_DATABASE_URL. Never touch the
+development or production database.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">~35 lines · Vitest / Jest</span>
+        <button class="copy-btn" onclick="copyConfig(this, 'testing-first')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 6: Security ═══ -->
+    <div class="config-card" data-categories="security workflow" data-search="security secrets env credentials git commit safe">
+      <div class="card-header">
+        <div class="card-icon">🔒</div>
+        <div class="card-title-wrap">
+          <div class="card-title">Security Baseline</div>
+          <div class="card-tags">
+            <span class="tag tag-security">security</span>
+            <span class="tag tag-workflow">workflow</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Hard rules for secret hygiene, .env safety, and dangerous git operations. Includes the emergency checklist for accidental secret exposure.</p>
+        <div class="code-preview">
+          <div class="code-preview-bar">
+            <span class="code-filename">CLAUDE.md</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="code-content"><span class="c-heading">## Security — Non-Negotiable</span>
+
+<span class="c-bad">NEVER edit .env files.</span> Read-only access only.
+<span class="c-bad">NEVER commit secrets.</span> If a key/token appears in staged
+files, abort the commit and warn immediately.
+<span class="c-bad">NEVER git push --force to main.</span> Ask first.
+<span class="c-bad">NEVER log sensitive values</span> (tokens, passwords, PII).
+
+<span class="c-good">✅ Secrets via env:</span>
+<span class="c-val">process.env.API_KEY</span>         <span class="c-comment">// Node</span>
+<span class="c-val">os.environ.get("API_KEY")</span>   <span class="c-comment">// Python</span>
+
+<span class="c-heading">## Accidental Exposure</span>
+1. Revoke the secret immediately
+2. Regenerate and rotate
+3. Note: git history is permanent</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">~40 lines · Universal</span>
+        <button class="copy-btn" onclick="copyConfig(this, 'security')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 7: Monorepo ═══ -->
+    <div class="config-card" data-categories="monorepo workflow" data-search="monorepo turborepo pnpm workspaces packages nx">
+      <div class="card-header">
+        <div class="card-icon">📦</div>
+        <div class="card-title-wrap">
+          <div class="card-title">Monorepo (Turborepo / pnpm)</div>
+          <div class="card-tags">
+            <span class="tag tag-monorepo">monorepo</span>
+            <span class="tag tag-workflow">workflow</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Navigation and scoping rules for pnpm workspaces monorepos. Tells Claude which package to work in, how to run targeted tasks, and where shared code lives.</p>
+        <div class="code-preview">
+          <div class="code-preview-bar">
+            <span class="code-filename">CLAUDE.md</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="code-content"><span class="c-heading"># Monorepo Structure</span>
+packages/api/     → Hono backend
+packages/web/     → Next.js frontend
+packages/shared/  → types, utils (no framework deps)
+packages/ui/      → design system components
+
+<span class="c-heading">## Rules</span>
+<span class="c-key">Shared code goes in packages/shared.</span> Never copy types
+between packages — export from shared, import from there.
+
+<span class="c-key">Run commands from root via Turbo:</span>
+<span class="c-val">pnpm turbo run test --filter=@repo/api</span>
+<span class="c-bad">Never</span> cd into a package and run npm scripts directly.
+
+<span class="c-key">PR targets:</span> <span class="c-val">canary</span> branch, not main.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">~50 lines · Turborepo</span>
+        <button class="copy-btn" onclick="copyConfig(this, 'monorepo')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 8: Agent Efficiency ═══ -->
+    <div class="config-card" data-categories="agent workflow" data-search="agent efficiency performance compact context haiku">
+      <div class="card-header">
+        <div class="card-icon">⚡</div>
+        <div class="card-title-wrap">
+          <div class="card-title">Agent Efficiency Rules</div>
+          <div class="card-tags">
+            <span class="tag tag-agent">agent</span>
+            <span class="tag tag-workflow">workflow</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Reduces token waste and prevents common agentic failure modes: verbose thinking, false completion claims, and hallucinated test results. Based on Anthropic's own internal harness patterns.</p>
+        <div class="code-preview">
+          <div class="code-preview-bar">
+            <span class="code-filename">CLAUDE.md</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="code-content"><span class="c-heading">## Agent Efficiency</span>
+Text between tool calls: <span class="c-yellow">25 words or fewer.</span>
+Final responses: <span class="c-yellow">100 words or fewer</span> unless the
+task genuinely requires more.
+
+<span class="c-bad">Never claim tests pass when output shows failures.</span>
+Before reporting complete, verify it actually works.
+
+Write no comments unless the WHY is non-obvious.
+
+Never guess. Check existing code for precedent
+or ask the user.
+
+<span class="c-heading">## Model Routing</span>
+Sonnet minimum for agents that write or modify code.
+Haiku allowed for read-only research tasks only.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">~25 lines · Universal</span>
+        <button class="copy-btn" onclick="copyConfig(this, 'agent-efficiency')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 9: Documentation ═══ -->
+    <div class="config-card" data-categories="docs workflow" data-search="documentation jsdoc tsdoc comments readme api docs">
+      <div class="card-header">
+        <div class="card-icon">📖</div>
+        <div class="card-title-wrap">
+          <div class="card-title">Documentation-First</div>
+          <div class="card-tags">
+            <span class="tag tag-docs">docs</span>
+            <span class="tag tag-workflow">workflow</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">For projects where documentation quality is a first-class concern. Enforces JSDoc completeness, changelog discipline, and prevents docs/code drift.</p>
+        <div class="code-preview">
+          <div class="code-preview-bar">
+            <span class="code-filename">CLAUDE.md</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="code-content"><span class="c-heading">## Documentation Rules</span>
+
+<span class="c-key">Every public function/method needs JSDoc.</span>
+Minimum: <span class="c-val">@param</span>, <span class="c-val">@returns</span>, one-line description.
+<span class="c-bad">No:</span> <span class="c-bad">// returns the thing</span> (useless)
+<span class="c-good">Yes:</span> explain the non-obvious behaviour or invariant.
+
+<span class="c-key">CHANGELOG.md:</span> every user-facing change gets an entry
+under <span class="c-val">## [Unreleased]</span> before any commit.
+
+<span class="c-key">README accuracy:</span> if you change a command or config
+option, update README.md in the same commit.
+
+<span class="c-bad">Never generate docs that contradict the code.</span>
+When unsure, read the implementation first.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">~30 lines · Universal</span>
+        <button class="copy-btn" onclick="copyConfig(this, 'docs-first')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 10: API Development ═══ -->
+    <div class="config-card" data-categories="api framework" data-search="api rest graphql openapi swagger hono express fastapi">
+      <div class="card-header">
+        <div class="card-icon">🔌</div>
+        <div class="card-title-wrap">
+          <div class="card-title">API Development (REST / Hono)</div>
+          <div class="card-tags">
+            <span class="tag tag-api">api</span>
+            <span class="tag tag-framework">framework</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">REST API conventions for Hono or Express. Input validation, consistent error shapes, no unhandled promise rejections, and OpenAPI spec maintenance rules.</p>
+        <div class="code-preview">
+          <div class="code-preview-bar">
+            <span class="code-filename">CLAUDE.md</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="code-content"><span class="c-heading"># API Rules — Hono + TypeScript</span>
+
+<span class="c-heading">## Input Validation</span>
+Every endpoint validates input with Zod before
+touching any business logic. No exceptions.
+
+<span class="c-heading">## Error Shape</span>
+All errors return: <span class="c-val">{ error: string, code: string }</span>
+HTTP status codes: 400 client, 500 server. Never 200 for errors.
+
+<span class="c-heading">## Async</span>
+<span class="c-bad">Never</span> leave a Promise without await or .catch().
+All route handlers are async. Use <span class="c-val">try/catch</span> at the
+route level; let errors bubble to error middleware.
+
+<span class="c-heading">## OpenAPI</span>
+Document new endpoints in <span class="c-val">openapi.yaml</span>
+before writing the handler.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">~45 lines · Hono / Express</span>
+        <button class="copy-btn" onclick="copyConfig(this, 'api-rest')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 11: Full-Stack SaaS ═══ -->
+    <div class="config-card" data-categories="framework workflow" data-search="saas stripe supabase auth fullstack production">
+      <div class="card-header">
+        <div class="card-icon">🚀</div>
+        <div class="card-title-wrap">
+          <div class="card-title">Full-Stack SaaS Starter</div>
+          <div class="card-tags">
+            <span class="tag tag-framework">framework</span>
+            <span class="tag tag-security">security</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Next.js + Supabase + Stripe. Covers RLS policy awareness, billing guard patterns, auth session handling, and the God rule for production database safety.</p>
+        <div class="code-preview">
+          <div class="code-preview-bar">
+            <span class="code-filename">CLAUDE.md</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="code-content"><span class="c-heading"># Stack</span>
+Next.js 15 · Supabase · Stripe · TypeScript
+
+<span class="c-heading">## Supabase Rules</span>
+Every table query goes through the server client
+(not the anon client). RLS is always on — never
+disable it to make a test pass.
+
+<span class="c-heading">## Billing</span>
+Gated features check <span class="c-val">subscription.status === 'active'</span>
+before rendering. Use the <span class="c-val">requireActiveSubscription()</span>
+helper — don't write raw checks inline.
+
+<span class="c-heading">## Production</span>
+<span class="c-bad">NEVER run migrations against production DB</span> without
+explicit approval. Dev: <span class="c-val">SUPABASE_URL</span> only.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">~55 lines · Next.js + Supabase</span>
+        <button class="copy-btn" onclick="copyConfig(this, 'saas-starter')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 12: Go Backend ═══ -->
+    <div class="config-card" data-categories="language api" data-search="go golang gin chi backend microservice">
+      <div class="card-header">
+        <div class="card-icon">🐹</div>
+        <div class="card-title-wrap">
+          <div class="card-title">Go Backend Service</div>
+          <div class="card-tags">
+            <span class="tag tag-language">go</span>
+            <span class="tag tag-api">api</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Idiomatic Go patterns: error wrapping, context propagation, interface conventions, and test structure. Prevents the most common AI Go anti-patterns.</p>
+        <div class="code-preview">
+          <div class="code-preview-bar">
+            <span class="code-filename">CLAUDE.md</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="code-content"><span class="c-heading"># Go Rules</span>
+
+<span class="c-heading">## Errors</span>
+<span class="c-bad">❌ fmt.Errorf("error: %s", err)</span>
+<span class="c-good">✅ fmt.Errorf("operation failed: %w", err)</span>
+Always wrap with <span class="c-val">%w</span> — errors.Is() depends on it.
+Never swallow errors with <span class="c-val">_</span> in production code.
+
+<span class="c-heading">## Context</span>
+ctx is always the first parameter. Never store
+context in a struct. Pass it through.
+
+<span class="c-heading">## Interfaces</span>
+Define interfaces at the consumer, not the provider.
+1-2 methods max. Accept interfaces, return structs.
+
+<span class="c-heading">## Tests</span>
+<span class="c-val">go test ./internal/pkg/...</span> (package-scoped)</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">~40 lines · Go 1.23+</span>
+        <button class="copy-btn" onclick="copyConfig(this, 'go-backend')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 13: Session Handoff ═══ -->
+    <div class="config-card" data-categories="workflow agent" data-search="session handoff context window compact memory state">
+      <div class="card-header">
+        <div class="card-icon">🔄</div>
+        <div class="card-title-wrap">
+          <div class="card-title">Session Handoff Protocol</div>
+          <div class="card-tags">
+            <span class="tag tag-agent">agent</span>
+            <span class="tag tag-workflow">workflow</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Standardizes how Claude saves and restores state across sessions. Maintains a session-handoff.md that bridges context window resets without losing work.</p>
+        <div class="code-preview">
+          <div class="code-preview-bar">
+            <span class="code-filename">CLAUDE.md</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="code-content"><span class="c-heading">## Session Handoff</span>
+
+At the end of every session, write to
+<span class="c-val">dev-docs/session-handoff.md</span>:
+
+<span class="c-val">## Completed</span>
+- [what was finished this session]
+
+<span class="c-val">## Next Session</span>
+- [exact next steps, in order]
+
+<span class="c-val">## Notes</span>
+- [gotchas, decisions made, why]
+
+At the start of each session, read this file
+before doing anything else. Do not assume
+anything from previous turns — use the file.</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">~20 lines · Universal</span>
+        <button class="copy-btn" onclick="copyConfig(this, 'session-handoff')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 14: "What Claude Gets Wrong Here" ═══ -->
+    <div class="config-card" data-categories="workflow" data-search="anti-patterns gotchas mistakes errors failure modes project specific">
+      <div class="card-header">
+        <div class="card-icon">⚠️</div>
+        <div class="card-title-wrap">
+          <div class="card-title">Known Failure Modes Template</div>
+          <div class="card-tags">
+            <span class="tag tag-workflow">workflow</span>
+            <span class="tag tag-agent">agent</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">A template for the single most impactful CLAUDE.md section: listing the specific mistakes Claude repeatedly makes in your codebase. Fill in from your own observations.</p>
+        <div class="code-preview">
+          <div class="code-preview-bar">
+            <span class="code-filename">CLAUDE.md</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="code-content"><span class="c-heading">## What Claude Gets Wrong Here</span>
+<span class="c-comment"># Fill in from your own observed failure modes.
+# These should be project-specific, not general advice.</span>
+
+<span class="c-comment">## Examples from real projects:</span>
+<span class="c-bad">- Adds index.ts barrel exports</span> — breaks tree shaking here
+<span class="c-bad">- Forgets tsc --noEmit after edits</span> — always run it
+<span class="c-bad">- Uses default exports</span> — this project uses named only
+<span class="c-bad">- Touches src/generated/</span> — auto-generated, never edit
+<span class="c-bad">- Runs npm install</span> — this repo uses pnpm only
+
+<span class="c-comment"># Add yours as you discover them.
+# "Every rule exists because Claude did the wrong
+# thing without it." — sx4im/awesome-claude-md</span></div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">~15 lines · Template</span>
+        <button class="copy-btn" onclick="copyConfig(this, 'failure-modes')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 15: Hierarchical Rules ═══ -->
+    <div class="config-card" data-categories="workflow monorepo agent" data-search="hierarchical rules context index nav subdirectory routing skills">
+      <div class="card-header">
+        <div class="card-icon">🗺️</div>
+        <div class="card-title-wrap">
+          <div class="card-title">Routing-Index Pattern</div>
+          <div class="card-tags">
+            <span class="tag tag-workflow">workflow</span>
+            <span class="tag tag-monorepo">monorepo</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Keeps the root CLAUDE.md lean by using it as a nav index only. Real rules live in .claude/rules/*.md subdirectory files. Based on Neon's production architecture.</p>
+        <div class="code-preview">
+          <div class="code-preview-bar">
+            <span class="code-filename">CLAUDE.md</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="code-content"><span class="c-heading"># Project Nav</span>
+This file is an index. Rules live in <span class="c-val">.claude/rules/</span>
+
+<span class="c-val">@.claude/rules/frontend.md</span>   <span class="c-comment">→ Next.js, React, Tailwind</span>
+<span class="c-val">@.claude/rules/backend.md</span>    <span class="c-comment">→ API, DB, auth patterns</span>
+<span class="c-val">@.claude/rules/testing.md</span>    <span class="c-comment">→ test commands, coverage</span>
+<span class="c-val">@.claude/rules/git.md</span>        <span class="c-comment">→ branch, commit, PR rules</span>
+
+<span class="c-heading"># Quick Reference</span>
+Dev: <span class="c-val">pnpm dev</span>
+Test (single): <span class="c-val">pnpm vitest run --filter=&lt;file&gt;</span>
+Types: <span class="c-val">pnpm tsc --noEmit</span>
+
+<span class="c-comment"># Keep this file under 30 lines.
+# 200 lines total across all rule files max.</span></div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">~25 lines root + rule files</span>
+        <button class="copy-btn" onclick="copyConfig(this, 'routing-index')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="empty-state">
+      <div class="empty-state-icon">🔍</div>
+      <h3>No configs found</h3>
+      <p>Try a different search term or clear your filters.</p>
+    </div>
+
+  </div><!-- /.card-grid -->
+</main>
+
+<!-- SUBMIT SECTION -->
+<section class="submit-section" id="submit">
+  <div class="submit-inner">
+    <div class="submit-left">
+      <h2>Submit your<br/><span>CLAUDE.md</span></h2>
+      <p>Every rule in this registry exists because someone shipped code where Claude did the wrong thing without it. Share yours and save someone else the same pain.</p>
+      <ul class="submit-checklist">
+        <li>Works in a real production project — not a contrived example</li>
+        <li>Solves a specific, observable Claude failure mode</li>
+        <li>Under 60 rules (instruction budget is finite)</li>
+        <li>Alternatives provided, not just prohibitions</li>
+        <li>No hardcoded secrets or internal URLs</li>
+      </ul>
+    </div>
+    <div class="submit-card">
+      <div class="submit-card-title">// How to Submit</div>
+      <div class="submit-steps">
+        <div class="submit-step">
+          <div class="step-num">01</div>
+          <div class="step-text"><strong>Open a GitHub Issue</strong> using the "Submit Config" template on the registry repo.</div>
+        </div>
+        <div class="submit-step">
+          <div class="step-num">02</div>
+          <div class="step-text"><strong>Paste your CLAUDE.md</strong> (or relevant section) and describe what failure it prevents.</div>
+        </div>
+        <div class="submit-step">
+          <div class="step-num">03</div>
+          <div class="step-text"><strong>Tag your stack.</strong> We'll categorize it, add a card, and credit your GitHub handle.</div>
+        </div>
+      </div>
+      <a
+        href="https://github.com/anthropics/claude-code/issues/new?template=submit-config.md&title=[Registry]+Submit+Config"
+        target="_blank"
+        rel="noopener"
+        class="submit-btn"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        Open Issue on GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <strong>CLAUDE.md Registry</strong> — community maintained · open source
+  </div>
+  <ul class="footer-links">
+    <li><a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener">Claude Code Docs</a></li>
+    <li><a href="https://github.com/agentsmd/agents.md" target="_blank" rel="noopener">AGENTS.md Spec</a></li>
+    <li><a href="https://github.com/sx4im/awesome-claude-md" target="_blank" rel="noopener">awesome-claude-md</a></li>
+    <li><a href="#submit">Submit Config</a></li>
+  </ul>
+</footer>
+
+<!-- FULL CONFIG DATA for copy -->
+<script>
+const CONFIGS = {
+  'react-nextjs': `# Project
+Next.js 15 App Router. TypeScript strict. Tailwind CSS. pnpm.
+
+## Stack
+- Framework: Next.js 15, App Router only (no Pages Router)
+- Styling: Tailwind CSS v4. No CSS modules, no inline styles
+- State: Zustand (global), useState/useReducer (local). No Redux
+- Data fetching: Server Components + server actions by default
+
+## Component Rules
+- Server components are the default. Add "use client" only when
+  you need hooks, browser APIs, or event handlers. Never guess — read
+  the file first to check if it's already a server component.
+- Imports: @/ alias for src/. No relative ../../ chains deeper than 2 levels.
+- File structure: components/ComponentName/index.tsx (+ variants in same dir)
+
+## Type Rules
+- strict: true, noUncheckedIndexedAccess: true
+- No any, no as Type (use type guards or zod.parse instead)
+- Named exports only — no default exports
+
+## Commands
+# Never run the full test suite:
+❌ npm test
+❌ npx vitest run
+
+# Run single file:
+✅ npx vitest run src/path/to/file.test.ts
+
+# Type check (run after every edit):
+npx tsc --noEmit
+
+# Lint:
+npx next lint
+
+## Git
+- Never commit without explicit request
+- Never push to main directly
+- Branch format: feat/description, fix/description, chore/description`,
+
+  'python-django': `# Stack
+Django 5.x · Django REST Framework 3.15 · PostgreSQL · Python 3.12
+Package manager: uv. Virtual env: .venv/
+
+## ORM Rules
+- select_related / prefetch_related required on any queryset that
+  touches related models. No N+1 queries — check Django Debug Toolbar.
+- Never use .all() in views or serializers. Filter explicitly.
+- Queryset annotations over Python-level aggregation where possible.
+- Migrations: NEVER edit an existing migration file. Create a new one.
+  Run python manage.py makemigrations --check before every commit.
+
+## Secrets
+Secrets via os.environ.get("KEY") or django-environ.
+❌ SECRET_KEY = "abc123-hardcoded"
+✅ SECRET_KEY = env("DJANGO_SECRET_KEY")
+.env file is in .gitignore. Never commit it.
+
+## API (DRF)
+- Serializers validate all input. No raw request.data access in views.
+- ViewSets over APIViews unless the endpoint is highly custom.
+- Pagination: always use PageNumberPagination (configured in settings).
+- Permissions: explicit permission_classes on every view. Never rely on defaults.
+
+## Testing
+# Single app:
+python manage.py test app_name.tests.test_module --keepdb
+
+# Never drop and recreate test DB unless schema changed:
+# Use --keepdb for speed
+
+## Commands
+python manage.py runserver      # dev
+python manage.py shell_plus     # shell (django-extensions)
+python manage.py migrate        # apply migrations`,
+
+  'rust': `# Rust Project
+
+## Edition + Toolchain
+rust-edition = "2021"
+MSRV: 1.80.0 (check rust-toolchain.toml)
+
+## Safety Rules
+- unsafe blocks: require a // SAFETY: comment explaining the invariant
+  that makes this sound. No exceptions. Reviewer will reject without it.
+- unwrap(): only in tests or main/bin code. In library code, use ? or
+  .expect("descriptive reason why this cannot fail").
+- panic!: document in function contract with # Panics section in rustdoc.
+
+## Error Handling
+- Library crates: thiserror for typed errors. Implement std::error::Error.
+- Binary crates: anyhow for ergonomic error propagation.
+- Never use Box<dyn Error> in library public APIs.
+- Use map_err() at FFI/IO boundaries to convert foreign errors.
+
+## Async
+- tokio runtime. Never block in async context — use spawn_blocking for CPU work.
+- Avoid Arc<Mutex<>> in hot paths — prefer channels (tokio::sync::mpsc).
+
+## Style
+- Clippy must pass: cargo clippy -- -D warnings
+- Format: cargo fmt before every commit
+
+## Commands
+# Single test (with output):
+cargo test module::test_name -- --nocapture
+
+# Run clippy:
+cargo clippy -- -D warnings
+
+# Check without compiling:
+cargo check`,
+
+  'typescript-strict': `# TypeScript Rules
+
+## Config
+tsconfig.json must have:
+  strict: true
+  noUncheckedIndexedAccess: true
+  noImplicitReturns: true
+  exactOptionalPropertyTypes: true
+
+## Forbidden Patterns
+❌ any — use unknown with a type guard if shape is uncertain
+❌ as Type — use type guard (function isFoo(x): x is Foo) or zod.parse()
+❌ @ts-ignore / @ts-expect-error — fix the type error, don't suppress
+❌ default exports — always named exports (easier refactoring, better IDE support)
+❌ enum — use const objects + as const + typeof lookups instead:
+     const Status = { Active: 'active', Inactive: 'inactive' } as const
+     type Status = (typeof Status)[keyof typeof Status]
+❌ ! non-null assertion — use early return guard or optional chaining
+
+## Type Guards
+Write explicit type guards rather than casting:
+function isError(x: unknown): x is Error {
+  return x instanceof Error
+}
+
+## After Every Edit
+Run: tsc --noEmit
+Do not report task complete until typecheck passes with zero errors.
+
+## Imports
+Named imports only. Avoid wildcard imports (* as foo).
+Group: external → internal (@/) → relative, separated by blank lines.`,
+
+  'testing-first': `# Testing Rules
+
+## Single-File Testing (mandatory)
+Never run the full test suite for a single file change.
+
+❌ npm test
+❌ npx vitest run (no filter)
+✅ npx vitest run --testPathPattern=src/path/to/file.test.ts
+✅ npx vitest run -t "test name pattern"
+
+## Escalation Rule
+After 2 consecutive failed fix attempts on the same test:
+STOP. Do not try a 3rd approach.
+Report: (1) what you tried, (2) the exact error output, (3) your hypothesis.
+Ask the user before continuing.
+
+## Snapshot Policy
+NEVER update snapshots without explicit user approval.
+Show the diff and ask: "Snapshot changed — intentional?"
+Never run: vitest --update-snapshots unilaterally.
+
+## Database Tests
+Use TEST_DATABASE_URL environment variable.
+Never run tests that touch production or development DB.
+If migration is needed: run in test env only, never auto-migrate dev.
+
+## Test Structure
+- Unit tests: test one function, mock all I/O
+- Integration tests: test one flow, real DB (test schema), mock external APIs
+- E2E tests: only for critical user journeys, not for every component
+
+## Coverage
+Coverage gates: don't enforce 100%. Cover business logic + edge cases.
+Skip: generated code, type-only files, trivial getters/setters.`,
+
+  'security': `# Security Rules — Non-Negotiable
+
+## Secrets
+NEVER hardcode secrets, tokens, or API keys in source code.
+NEVER commit .env files. They are in .gitignore — verify before committing.
+NEVER log sensitive values: passwords, tokens, PII, card data.
+
+Correct patterns:
+✅ process.env.API_KEY          (Node.js)
+✅ os.environ.get("API_KEY")   (Python)
+✅ env.get("API_KEY")           (Rust with dotenv)
+
+## Git Safety
+NEVER git push --force to main or master. Ask first — always.
+NEVER commit files matching: *.pem, *.key, *_secret*, .env*, credentials.*
+Before any commit: scan staged files for patterns like sk-, AKIA, ghp_, xox.
+
+## Emergency: Accidental Secret Exposure
+If a secret is committed:
+1. Revoke/rotate the secret immediately (the credential is compromised)
+2. Remove from code and commit the removal
+3. Use git-filter-repo or BFG to scrub history
+4. Note: the secret is permanently exposed if the repo was ever public
+
+## Input Validation
+All external input is untrusted. Validate and sanitize before:
+- Database queries (use parameterized queries — no string concatenation)
+- File system operations (no path traversal: verify paths stay within allowed dirs)
+- Shell commands (never interpolate user input into shell strings)
+
+## Dependencies
+Never install packages you didn't explicitly choose.
+When a task requires a new dependency, name it and confirm before adding.`,
+
+  'monorepo': `# Monorepo — Turborepo + pnpm workspaces
+
+## Structure
+packages/api/       → Hono backend (Node.js, TypeScript)
+packages/web/       → Next.js 15 frontend
+packages/shared/    → Shared types, utilities (zero framework deps)
+packages/ui/        → Design system components (React)
+apps/docs/          → Docusaurus documentation site
+
+## The Golden Rule
+Shared code goes in packages/shared.
+NEVER copy types between packages.
+NEVER import from a sibling package's src/ directly — use the package name:
+  ✅ import { UserSchema } from "@repo/shared"
+  ❌ import { UserSchema } from "../../shared/src/schemas/user"
+
+## Running Tasks
+Always run via Turbo from repo root:
+✅ pnpm turbo run test --filter=@repo/api
+✅ pnpm turbo run build --filter=@repo/web
+❌ cd packages/api && npm test (bypasses Turbo cache, may miss deps)
+
+## Adding Dependencies
+Root devDependencies: pnpm add -Dw <pkg>
+Package-scoped: pnpm add <pkg> --filter @repo/api
+
+## Git + PRs
+Branch targets: canary (not main)
+Commit scope: use package name — feat(api): add endpoint
+Changeset required for any public package bump: pnpm changeset`,
+
+  'agent-efficiency': `# Agent Efficiency Rules
+
+## Response Length
+Text between tool calls: 25 words or fewer.
+Final responses: 100 words or fewer unless the task genuinely requires more.
+Never add preamble ("Sure! I'll help you with that..."). Start with the action.
+
+## Correctness
+NEVER claim tests pass when output shows failures.
+NEVER say a task is complete without verifying it actually works.
+Run the relevant check (tsc, test, lint) before reporting done.
+
+## Code Comments
+Write no comments unless the WHY is non-obvious.
+The WHAT is visible from the code. Comments explain reasoning, not mechanics.
+❌ // increment counter
+✅ // retry count capped at 3 to match upstream timeout window
+
+## Research Before Action
+Never guess at API shapes, library versions, or project conventions.
+Check existing code for precedent before introducing a new pattern.
+If you're about to introduce a pattern you haven't seen used here: ask first.
+
+## Failure Escalation
+After 2 failed attempts on the same problem: stop and report.
+Do not loop. State what you tried and what the error is.
+
+## Model Routing
+Agents writing or modifying code: Sonnet minimum.
+Read-only research tasks: Haiku allowed.`,
+
+  'docs-first': `# Documentation Rules
+
+## JSDoc / TSDoc
+Every exported function, class, and type needs a doc comment.
+Minimum: one-line description + @param + @returns (if non-void).
+
+❌ // returns user data  (useless — restates the function name)
+✅ /**
+ * Fetches user by ID. Returns null if user is soft-deleted.
+ * Throws if the database is unreachable.
+ */
+
+Always document:
+- Non-obvious parameters or return values
+- Error conditions (what throws and when)
+- Invariants the caller must maintain
+- @deprecated with migration path
+
+## CHANGELOG.md
+Every user-facing change gets an entry under ## [Unreleased]
+before the commit lands. Use Keep a Changelog format.
+Added / Changed / Deprecated / Removed / Fixed / Security
+
+## README Accuracy
+If you change a CLI flag, config option, or public API:
+update README.md in the same commit. No drift.
+
+## Generated Docs
+Never generate doc comments that contradict the implementation.
+When unsure what a function does: read the implementation first, then document.
+
+## Commit Messages
+Docs-only commits: prefix with "docs: "
+Example: docs: add JSDoc to UserService methods`,
+
+  'api-rest': `# API Rules — Hono + TypeScript
+
+## Input Validation
+Every endpoint validates its input with Zod before any business logic.
+Validation schema lives alongside the route, not inline in the handler.
+
+const bodySchema = z.object({ name: z.string().min(1), ... })
+const body = bodySchema.parse(await c.req.json())
+
+Never access c.req.json() without parsing through a schema first.
+
+## Error Shape
+All error responses use this exact shape:
+{ "error": "Human-readable message", "code": "MACHINE_CODE" }
+
+HTTP status codes:
+- 400: client error (invalid input, missing fields)
+- 401: unauthenticated
+- 403: unauthorized (authenticated but forbidden)
+- 404: resource not found
+- 409: conflict (duplicate, state mismatch)
+- 500: server error
+NEVER return 200 with an error body.
+
+## Async Safety
+Every route handler is async.
+Every Promise has await or .catch().
+Use try/catch at the route level — let errors bubble to error middleware.
+Never leave floating Promises.
+
+## OpenAPI
+Document new endpoints in openapi.yaml before writing the handler.
+Schema first, implementation second.
+Keep operationId unique and consistent with route naming.
+
+## Auth
+Auth check happens in middleware, not in individual handlers.
+Never write "if (!user) return 401" in a handler that's already behind auth middleware.`,
+
+  'saas-starter': `# Full-Stack SaaS — Next.js + Supabase + Stripe
+
+## Stack
+Next.js 15 App Router · Supabase (Postgres + Auth + Storage) · Stripe
+
+## Supabase Rules
+All DB queries go through the server-side client (createServerClient).
+NEVER use the anon browser client for queries that touch user data.
+RLS is always on for every table. NEVER disable RLS to make a test pass.
+Use @supabase/ssr for cookie-based session handling in App Router.
+
+## Auth
+Auth state lives in the session cookie, managed by Supabase SSR helpers.
+Never store userId in localStorage.
+Protected routes use the middleware in middleware.ts — don't add per-page auth checks.
+
+## Billing (Stripe)
+Gated features MUST check subscription.status === 'active' before rendering.
+Use the requireActiveSubscription() helper — don't write raw status checks inline.
+Webhook handler at /api/stripe/webhook is the source of truth for billing state.
+NEVER trust client-side billing state for access control decisions.
+
+## Database Safety
+NEVER run migrations against SUPABASE_URL (production) without explicit approval.
+Dev migrations: use SUPABASE_LOCAL_URL only.
+Migration command: supabase db diff --linked -f migration_name
+
+## Git
+NEVER commit .env.local or supabase/.env
+Stripe keys match patterns sk_live_*, pk_live_* — block these from commits.`,
+
+  'go-backend': `# Go Backend Rules
+
+## Version
+Go 1.23+. Module path: see go.mod.
+
+## Error Handling
+Always wrap errors with context using fmt.Errorf:
+❌ fmt.Errorf("error: %s", err)          (breaks errors.Is/As)
+✅ fmt.Errorf("operation failed: %w", err) (preserves chain)
+
+Never swallow errors with _:
+❌ result, _ := doThing()
+✅ result, err := doThing(); if err != nil { return fmt.Errorf("...": %w, err) }
+
+## Context
+ctx is always the first parameter of any function that does I/O.
+NEVER store context in a struct field.
+NEVER use context.Background() inside a handler — propagate from request.
+
+## Interfaces
+Define interfaces at the consumer, not the provider.
+Keep interfaces small: 1-3 methods max.
+Accept interfaces, return concrete types (structs).
+
+## Concurrency
+Use channels for signaling. Use sync.Mutex only for shared mutable state.
+No goroutine without a clear owner and exit condition.
+Use errgroup for multiple goroutines that all must succeed.
+
+## Testing
+# Scoped to a package:
+go test ./internal/pkg/...
+
+# Single test:
+go test ./internal/pkg/ -run TestFunctionName -v
+
+## Commands
+go build ./...         (check compilation)
+go vet ./...           (static analysis)
+golangci-lint run      (full lint, required before PR)`,
+
+  'session-handoff': `# Session Handoff Protocol
+
+## At Session End
+Before ending any session (or before /compact), write to
+dev-docs/session-handoff.md:
+
+## Completed
+- [Bullet: what was finished and verified working]
+
+## Next Session
+- [Ordered list: exact next steps, most important first]
+- [Include the specific file, function, or task to start on]
+
+## Notes
+- [Decisions made and why — avoid relitigating next session]
+- [Gotchas discovered — things that look one way but work another]
+- [Blocked items and what's needed to unblock]
+
+## At Session Start
+1. Read dev-docs/session-handoff.md before doing anything else
+2. Confirm current state matches "Completed" before starting "Next Session"
+3. Do not assume anything from previous conversation turns
+
+## Rules
+Never delete or overwrite the handoff file mid-session.
+Keep entries concrete and specific — not "worked on auth" but
+"implemented JWT refresh in src/lib/auth.ts, needs tests in auth.test.ts".`,
+
+  'failure-modes': `# What Claude Gets Wrong Here
+# Fill this in from your own observed failure modes.
+# These should be project-specific, not generic advice.
+# Add an entry every time Claude does something surprising.
+
+## [Your Project Name] — Observed Failures
+
+# TEMPLATE — replace with your actual entries:
+- [Pattern]: [what to do instead]
+  Example: "Adds barrel exports to index.ts — this project tree-shakes, barrels break it"
+  Example: "Uses default exports — named exports only here, it's enforced in eslint"
+  Example: "Runs npm install — this repo uses pnpm. npm install corrupts lockfile"
+  Example: "Edits src/generated/ — auto-generated by codegen, changes will be overwritten"
+  Example: "Forgets to run tsc --noEmit after changes — always check types"
+
+## Rule
+Every entry here is a rule that exists because the wrong thing happened.
+Not hypothetical — something Claude actually did in this repo.
+No entry without a real incident behind it.
+
+# Reference: sx4im/awesome-claude-md
+# "Every rule exists because someone shipped code where
+# Claude did the wrong thing without it."`,
+
+  'routing-index': `# Project Nav Index
+# This file is a routing index only. Keep it under 30 lines.
+# Real rules live in .claude/rules/ — auto-loaded by Claude Code.
+
+## Rule Files
+@.claude/rules/frontend.md   → Next.js, React, Tailwind conventions
+@.claude/rules/backend.md    → API, database, auth patterns
+@.claude/rules/testing.md    → Test commands, coverage, escalation rules
+@.claude/rules/git.md        → Branch naming, commit format, PR targets
+@.claude/rules/security.md   → Secrets, .env, dangerous operations
+
+## Quick Reference
+Dev:         pnpm dev
+Test single: pnpm vitest run --testPathPattern=<file>
+Typecheck:   pnpm tsc --noEmit
+Lint:        pnpm eslint src/
+
+## Hard Rules (here for visibility)
+Never push to main directly.
+Never run the full test suite — use --testPathPattern.
+Never edit .env files — read-only reference only.
+Read the relevant rule file before starting work in a new area.
+
+# Total rule budget across all files: 200 lines max.
+# If you exceed it, split into subdirectory CLAUDE.md files.`
+};
+
+// ─── COPY LOGIC ───
+function copyConfig(btn, key) {
+  const text = CONFIGS[key];
+  if (!text) return;
+
+  navigator.clipboard.writeText(text).then(() => {
+    btn.classList.add('copied');
+    btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy`;
+    }, 2000);
+  }).catch(() => {
+    // Fallback for browsers without clipboard API
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.classList.add('copied');
+    btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy`;
+    }, 2000);
+  });
+}
+
+// ─── FILTER + SEARCH LOGIC ───
+let activeFilter = 'all';
+let activeSearch = '';
+
+const cards = document.querySelectorAll('.config-card');
+const countEl = document.getElementById('visible-count');
+const emptyState = document.getElementById('empty-state');
+
+function updateCards() {
+  let visible = 0;
+
+  cards.forEach(card => {
+    const categories = card.dataset.categories || '';
+    const search = card.dataset.search || '';
+    const title = card.querySelector('.card-title')?.textContent.toLowerCase() || '';
+    const desc = card.querySelector('.card-desc')?.textContent.toLowerCase() || '';
+
+    const matchesFilter = activeFilter === 'all' || categories.includes(activeFilter);
+    const searchTerms = activeSearch.toLowerCase().trim();
+    const matchesSearch = !searchTerms ||
+      title.includes(searchTerms) ||
+      desc.includes(searchTerms) ||
+      search.includes(searchTerms) ||
+      categories.includes(searchTerms);
+
+    if (matchesFilter && matchesSearch) {
+      card.classList.remove('hidden');
+      visible++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  countEl.textContent = visible;
+
+  if (visible === 0) {
+    emptyState.classList.add('visible');
+  } else {
+    emptyState.classList.remove('visible');
+  }
+}
+
+// Filter pills
+document.querySelectorAll('.pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    activeFilter = pill.dataset.filter;
+    updateCards();
+  });
+});
+
+// Search input
+const searchInput = document.getElementById('search-input');
+let searchTimeout;
+searchInput.addEventListener('input', e => {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => {
+    activeSearch = e.target.value;
+    updateCards();
+  }, 120);
+});
+
+// Init
+updateCards();
+</script>
+</body>
+</html>
